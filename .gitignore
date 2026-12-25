@@ -1,0 +1,7 @@
+node_modules/
+dist/
+client/public/ocr/
+.env
+.env.*
+!.env.example
+*.log

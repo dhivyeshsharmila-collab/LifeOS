@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { color-scheme: dark; background: #08090c; }
+body { @apply text-ink font-sans antialiased; min-height: 100vh; }
+
+@layer components {
+  /* Frosted glass with a lit edge and a highlight that follows the cursor */
+  .glass {
+    @apply relative rounded-3xl border;
+    background:
+      radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), rgba(203, 213, 225, 0.11), transparent 45%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.05)),
+      rgba(14, 16, 24, 0.42);
+    border-color: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+  }
+  .glass:hover { border-color: rgba(255, 255, 255, 0.24); }
+  .glass-strong { background-color: rgba(12, 14, 22, 0.55); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 0 60px -20px rgba(167, 139, 250, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+  .lift:hover { translate: 0 -4px; box-shadow: 0 26px 60px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+
+  .field {
+    @apply w-full min-w-0 min-h-11 rounded-xl border border-white/10 px-3 py-2 text-sm text-ink placeholder:text-mute/70 transition;
+    background: rgba(9, 11, 18, 0.55);
+  }
+  .field:focus { border-color: rgba(167, 139, 250, 0.7); box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.15); }
+  select.field option { background: #171a21; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition active:scale-[0.97] disabled:opacity-40; }
+  .btn-primary { @apply btn text-bg; background: linear-gradient(135deg, #ffffff, #cbd5e1 60%, #c4b5fd); box-shadow: 0 8px 26px -10px rgba(203, 213, 225, 0.8); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 10px 34px -8px rgba(196, 181, 253, 0.85); }
+  .btn-ghost { @apply btn border border-white/10 bg-white/5 text-silver hover:border-white/25 hover:bg-white/10; }
+  .btn-icon { @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-mute hover:bg-white/10 hover:text-ink; }
+  .choice { @apply flex min-h-11 min-w-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-2 text-silver transition hover:bg-white/10; }
+  .choice-on { @apply border-accent text-ink; background: rgba(167, 139, 250, 0.18); box-shadow: 0 0 24px -8px #a78bfa; }
+  .icon-tile { @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-silver; }
+  .headline { background: linear-gradient(100deg, #fff 45%, #cbd5e1 70%, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.1em; }
+  .shine { position: relative; overflow: hidden; }
+  .shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%); translate: -120% 0; animation: shine 4s ease-in-out infinite; pointer-events: none; }
+  .pulse { animation: pulse-ring 2.8s ease-out infinite; }
+  .timeline-dot::before { content: ''; position: absolute; left: -1.28rem; top: 0.4rem; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: #a78bfa; box-shadow: 0 0 10px #a78bfa; }
+  .logo-ring { width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: conic-gradient(from 0deg, #a78bfa, #5eead4, #e2e8f0, #a78bfa); -webkit-mask: radial-gradient(circle, #000 18%, transparent 22% 52%, #000 56%); mask: radial-gradient(circle, #000 18%, transparent 22% 52%, #000 56%); animation: spin 8s linear infinite; }
+}
+
+/* Inside the app: still, soft colour behind frosted glass. No moving background. */
+.app-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40vmax 34vmax at 88% 4%, rgba(203, 213, 225, 0.17), transparent 70%),
+    radial-gradient(38vmax 34vmax at 18% 38%, rgba(167, 139, 250, 0.15), transparent 70%),
+    radial-gradient(44vmax 36vmax at 72% 96%, rgba(94, 135, 170, 0.17), transparent 70%),
+    #08090c; }
+
+/* Login screen only */
+.login-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(45vmax 38vmax at 20% 65%, rgba(167, 139, 250, 0.16), transparent 70%),
+    radial-gradient(40vmax 34vmax at 85% 20%, rgba(94, 135, 170, 0.18), transparent 70%),
+    #08090c; }
+.orbit-stage { position: relative; overflow: hidden; width: 400px; height: 400px; margin: 0 auto; --r0: 95px; --r1: 172px; }
+.orbit-path { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: 1px solid rgba(203, 213, 225, 0.14); }
+.orbit-path-0 { width: calc(var(--r0) * 2); height: calc(var(--r0) * 2); --r: var(--r0); }
+.orbit-path-1 { width: calc(var(--r1) * 2); height: calc(var(--r1) * 2); border-style: dashed; }
+.orbit-ring { position: absolute; inset: 0; animation: spin 48s linear infinite; --r: var(--r0); --turn: 48s; }
+.orbit-ring-1 { animation: spin 80s linear infinite reverse; --r: var(--r1); --turn: 80s; }
+.orbit-arm { position: absolute; left: 50%; top: 50%; width: 0; height: 0; rotate: var(--angle); }
+.orbit-slot { position: absolute; left: 0; top: 0; translate: 0 calc(var(--r) * -1); rotate: calc(var(--angle) * -1); }
+/* counter-spin keeps every icon upright while its ring turns */
+.orbit-upright { position: absolute; left: -22px; top: -22px; animation: spin var(--turn) linear infinite reverse; }
+.orbit-ring-1 .orbit-upright { animation-direction: normal; }
+.orbit-node { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; color: var(--colour);
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(23, 26, 33, 0.85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); transition: scale 0.4s, box-shadow 0.4s, border-color 0.4s; }
+.orbit-node-on { scale: 1.18; border-color: var(--colour); box-shadow: 0 0 28px -4px var(--colour); }
+.orbit-beam { position: absolute; left: -1px; bottom: 34px; width: 2px; height: calc(var(--r) - 58px); opacity: 0; background: linear-gradient(to top, transparent, var(--colour)); transition: opacity 0.4s; overflow: hidden; }
+.orbit-beam::after { content: ''; position: absolute; left: 0; width: 2px; height: 14px; background: #fff; animation: travel 1.3s linear infinite; }
+.orbit-beam-on { opacity: 0.9; }
+.orbit-core { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2); background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)); box-shadow: 0 0 50px -8px rgba(167, 139, 250, 0.6); animation: pulse-ring 2.6s ease-out infinite; }
+@media (max-width: 1023px) {
+  .orbit-stage { width: 270px; height: 270px; --r0: 68px; --r1: 113px; }
+  .orbit-node { width: 34px; height: 34px; }
+  .orbit-upright { left: -17px; top: -17px; }
+  .orbit-core { width: 54px; height: 54px; }
+  .orbit-beam { bottom: 27px; height: calc(var(--r) - 45px); }
+}
+
+@keyframes shine { 0%, 60% { translate: -120% 0; } 100% { translate: 120% 0; } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.45); } 100% { box-shadow: 0 0 0 26px rgba(167, 139, 250, 0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes travel { from { top: 100%; } to { top: -14px; } }
+
+:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

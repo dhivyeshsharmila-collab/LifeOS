@@ -1,0 +1,22 @@
+{
+  "name": "lifeos",
+  "private": true,
+  "version": "0.3.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,api -c magenta,cyan \"npm run dev -w client\" \"npm run dev -w server\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "test": "npm run test -w client && npm run test -w server",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
